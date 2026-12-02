@@ -2,5 +2,5 @@
 .RDataTmp*
 .Rhistory
 .Rproj.user/
-map_ignore_files/
 data/map_files/
+map_ignore_files/

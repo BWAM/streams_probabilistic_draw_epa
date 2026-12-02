@@ -21,8 +21,7 @@ citation("spsurvey")
 ```
 
 ```{r begin-GRTS}
-set.seed(2) #set seed for analysis
-
+set.seed(22) #set seed for analysis
 ```
 
 we are going to run it with unequal inclusion probability
@@ -67,7 +66,7 @@ nhd_sf<-nhd_sf %>%
 
 
 nhd_sum<-as.data.frame(nhd_sf) %>% 
-  group_by(stream_order) %>% 
+  group_by(stream_order, FCODE) %>% 
   mutate(num= 1) %>% 
   summarise(sum = sum(num))
 
@@ -413,6 +412,74 @@ DT::datatable(
 #save the .csv
 write.csv(prob_no_strata_combo,here::here("outputs/prob_draw_26_27_final_no_strata_KAR.csv"))
 
+
+```
+ 
+After going thorugh the season(s) you will have to create a data file that has the notations of what actually happened in teh field - I used a combo of the SE survey and event tables
+
+
+ Reweight the design
+ 
+```{r}
+
+#create a use vector for if it was used or not
+used_site<-function(df){   
+  df<-df %>% 
+    mutate(use=case_when(EvalStatus %in% c("TS") ~TRUE, #this is a notation for "target sample"
+                         TRUE~FALSE))
+} #if it was dry note that and do not use the TS - ONLY use TS if we sampled it
+
+#create the true/false column needed to adjust the weights
+prob_1<-used_site(df) #this will be the dataframe from above with the EvalStatus notes - 
+
+#create function to adjust the weights
+adjust_weight<-function(df,caty_number){
+  n = caty_number #this is to make the list for each stratum - can be changed if you dont like using lists
+  #for the 26-27 one you dont need to do this part, just do datalist = 1
+  datalist = list()
+  # or pre-allocate for slightly more efficiency
+  datalist = vector("list", length = n) #for the next time it will be n of the categories
+  
+  framesize_x<-df %>% 
+    group_by(caty) |> #for the next cycle - we'll summarize just by category - this was a change to the 2026-2027 pull.
+    dplyr::summarise(n=sum(wgt)) #this should be the sum of each category - this is a sum to teh statewide frame - not by strata
+    for (i in framesize_x$caty){#for 26-27{
+    print(i)
+    df2<-df |> 
+      filter(caty %in% i)#for 26-27
+    
+    
+    wgt<-df2$wgt
+    wgtcat<-df2$caty
+    
+    sites<-df2$use
+    
+    framesize_y<-framesize_x |> 
+      filter(caty %in% i) #for 26-27
+
+    x1<-framesize_y$caty #for 26-27
+    
+    x2<-framesize_y$n
+    framesize<-setNames(x2,x1)
+    
+    x<-spsurvey::adjwgt(wgt,wgtcat,framesize,sites) 
+    
+    df_adj<-cbind(df2,x) 
+    df_adj<-df_adj |> select(wgt, final_weight = x, PERM_ID,caty,caty,everything())
+    datalist[[i]] <- df_adj # add it to your list
+  }
+  
+  big_data = do.call(rbind, datalist)
+}
+prob_1_adjusted<-adjust_weight(prob_1,4) #for 26-27
+
+
+final_site_list<-prob_1_adjusted |> 
+  filter(EvalStatus %in% "TS") |> 
+  distinct()
+
+
+write.csv(final_site_list,"outputs/c26_27_sites_weights.csv")
 
 ```
  
