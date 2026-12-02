@@ -1,0 +1,167 @@
+---
+title: "examples_for_Dan"
+author: "Keleigh Reynolds"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+
+Some good reference material
+https://usepa.github.io/spsurvey/articles/start-here.html
+
+
+```{r message=FALSE}
+library(arrow)
+library(readr)
+library(ggplot2)
+library(spsurvey)
+library(dplyr)
+
+
+# Directories
+obt_result_dir <- file.path(
+  "L:",
+  "DOW",
+  "BWAM Share",
+  "data",
+  "parquet",
+  "analytical_table_store",
+  "obt_result.parquet"
+)
+
+prob_data <- open_dataset(obt_result_dir) |> 
+    filter(WATERBODY_TYPE %in% "river_stream", # 2.1
+         between(EVENT_DATETIME, # 2.2
+                 left = lubridate::ymd("2024-01-01"),#just 24 and 25 sites; 
+                 right = lubridate::ymd("2025-12-31")),
+         SITE_CODE %in% raw$SITE_CODE) |> #filter by the SITE_CODE in the file
+  select(SITE_CODE,
+         EVENT_ID,
+         EVENT_DATETIME,
+         WATERBODY_NAME) |> 
+  distinct() |> 
+  collect()
+
+```
+
+
+## Re-weighting by parameter
+
+```{r}
+
+#create parameter_unit combo column
+
+prob_data<-prob_data |> 
+  mutate(parameter_full = paste(PARAMETER_NAME,"_", UNIT,sep = "")) #consider maybe putting this into the function? 
+
+
+adjust_weight_by_parameter<-function(df, parameter,original_plan_df){
+
+  df<-df |> 
+    dplyr::filter(parameter_full %in% parameter) #this needs to be in the plan df 
+    #filter the dataframe with chemical data to the parameter of interest,
+  
+  #adjust the TS's for what we have based on the original design - so we're marking what was used/existing in the new dataframe filtered to parameter based on the original design weights (already adjusted for dry sites)
+  
+  df_sites<-df |> 
+    select(SITE_CODE) |> 
+    distinct() |> 
+    mutate(exist_for_parameter = TRUE)
+  
+  original_plan_df<-original_plan_df |> 
+    dplyr::rename(old_weights = final_weight) # change the existing weight to the "old" weights, so we can still see them
+  
+  difference <- left_join(original_plan_df,
+                          df_sites,
+                          by = "SITE_CODE")
+  
+  difference<-difference |> 
+    mutate(use = case_when(
+      is.na(exist_for_parameter) ~ FALSE,
+      TRUE~exist_for_parameter))
+  
+  final<-adjust_weight(difference,4)
+
+}
+
+
+adjust_weight_by_parameter(df = prob_data, #this is a grab from the WQMA database
+                           parameter = "lead_ug/L",
+                           original_plan_df = final_site_list) #this df is the c24_25_sites_weights df
+#the adjusted weights are now the "final_weights" in the final df
+```
+
+
+## Category estimates
+```{r}
+
+#filter the data and create categories based on your parameter of interest
+metrics.sf<-stream_df_merged %>% 
+  filter(PARAMETER_NAME %in% "bap_biological_assessment_profile") %>% 
+  mutate(standard_cat = case_when(RESULT_VALUE >= 7.5 ~ "Non-Impacted",
+                                  RESULT_VALUE >=5 & RESULT_VALUE < 7.5~"Slightly Impacted",
+                                  RESULT_VALUE < 5& RESULT_VALUE >=2.5~"Moderately Impacted",
+                                  RESULT_VALUE <2.5~"Severly Impacted",
+                                  TRUE ~ "error")) %>% 
+  filter(final_weight >0)
+
+#create sf object
+metrics.sf <- sf::st_as_sf(metrics.sf,
+  coords = c("longitude", "latitude"),
+  crs = "+proj=longlat +datum=WGS84 +no_defs"
+)
+
+#run the spsurvey data
+standard_ests<-spsurvey::cat_analysis(
+  dframe = metrics.sf,
+  vars = "standard_cat",
+  siteID = "SITE_CODE",
+  weight = "final_weight"
+)
+
+standard_ests<-standard_ests %>% 
+  filter(Category != "Total")
+
+
+plot<-ggplot2::ggplot(standard_ests, aes(x=factor(standard_ests$Subpopulation), y=standard_ests$Estimate.P)) +
+  geom_bar(stat="identity",aes(fill=standard_ests$Subpopulation)) +
+  geom_crossbar( aes(x=factor(standard_ests$Subpopulation), y=standard_ests$Estimate.P, ymin=standard_ests$LCB95Pct.P, ymax=standard_ests$UCB95Pct.P), colour="grey", alpha=0.5, size=0.5, fill = "grey")+
+  # ggpattern::geom_crossbar_pattern( aes(x=factor(chloride_ests$Category), y=chloride_ests$Estimate.P, ymin=chloride_ests$LCB95Pct.P, ymax=chloride_ests$UCB95Pct.P), size = 0.5)+
+  geom_errorbar(aes(ymin= standard_ests$LCB95Pct.P,
+                    ymax= standard_ests$UCB95Pct.P),
+                width=.2,                    # Width of the error bars
+                position="identity",
+                alpha = 0.5)+
+  coord_flip()+ggtitle(label = "BAP Categories")+
+  labs(fill = "Draw Year")
+
+plot+facet_wrap(~Category) + ylab("% of Total stream Miles")+xlab("Probabilistic Cycle Year")
+
+
+plot2<-ggplot2::ggplot(metrics.sf,
+                      aes(x=as.factor(draw_year), y = RESULT_VALUE)) + 
+    geom_boxplot(fill="slateblue", alpha=0.2) + 
+    xlab("Draw Year")
+
+plot2
+```
+
+# continuous estimates
+
+```{r}
+
+standard_ests_bap<-spsurvey::cont_analysis(
+  dframe = metrics.sf,
+  vars = "RESULT_VALUE",
+  siteID = "SITE_CODE",
+  weight = "final_weight"
+  # subpops = "SO"
+)
+
+plot(standard_ests_bap$CDF) #CDF curve
+cont_ests$Mean #will give you the estimated mean with error bars
+
+
+```
+
+
