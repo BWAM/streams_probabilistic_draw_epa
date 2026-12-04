@@ -1,0 +1,101 @@
+"","wgt","final_weight","final_PERMID","caty","site_id","site_name","description","adjusted_lat","adjusted_long","new_site","final_lat","final_long","EvalStatus","use"
+"1",1120092.267,1120092.267,"108912299",1,"01-BEMC_T03-0.1","unnamed tributary to Beaver Meadow Creek","","42.66459",-78.383544,TRUE,"42.66459",-78.383544,"TS",TRUE
+"2",1120092.267,1120092.267,"108912251",1,"01-CAZE_E_T18-2.6","unnamed tributary to east branch casenovia creek","Lewis road crossing","42.663675",-78.595492,TRUE,"42.663675",-78.595492,"TS",TRUE
+"3",1120092.267,1120092.267,"123921179",1,"01-CRKB-1.6","Crooked Brook","w. howard ave crossing","42.47328121",-79.33474579,TRUE,"42.47328121",-79.33474579,"TS",TRUE
+"4",1120092.267,1120092.267,"129632658",1,"03-SAND_T07-2.9","unnamed tributary to sandy creek","washington park rd crossing","",NA,TRUE,"43.8153149",-75.94980442,"TS",TRUE
+"5",1120092.267,1120092.267,"57349333",1,"05-ESLC-1.1","east lick creek","johnson rd crossing","42.06112754",-77.38593451,TRUE,"42.06112754",-77.38593451,"TS",TRUE
+"6",1120092.267,1120092.267,"62618782",1,"06-PAYN_T02-1.0","unnamed tributary to paine brook","rodman road crossing","",NA,TRUE,"42.78065702",-75.58624756,"TS",TRUE
+"7",1120092.267,1120092.267,"43481141",1,"06-SANC_T03-0.8","unnamed tributary to Sand hill creek","wilbur hill rd crosing","",NA,TRUE,"42.40712737",-75.27203211,"TS",TRUE
+"8",1120092.267,1120092.267,"87941944",1,"07-CRAN-21.5","crane brook","black st crossing","",NA,TRUE,"42.83200943",-76.57475319,"TS",TRUE
+"9",1120092.267,1120092.267,"124493494",1,"07-LBCR-5.4","little bay creek","ernest Avecrossing","43.31413256",-76.15700459,TRUE,"43.31413256",-76.15700459,"TS",TRUE
+"10",1120092.267,1120092.267,"131801536",1,"08-SSHB_T04-1.3","unnamed tributary to shingle shanty brook","thayer lake rd crossing","43.93585",-74.738017,TRUE,"43.93585",-74.738017,"TS",TRUE
+"11",1120092.267,1120092.267,"132421190",1,"09-STAFB-5.7","stafford brook","russel turnpike road","44.591963",-74.942729,TRUE,"44.591963",-74.942729,"TS",TRUE
+"12",1120092.267,1120092.267,"135262374",1,"09-TRSL_T03-2.5","unnamed tributary to trout brook","county rt 49 crossing, might be ephemeral","44.746617",-74.743748,TRUE,"44.746617",-74.743748,"TS",TRUE
+"13",1120092.267,1120092.267,"50507233",1,"11-MUDC-3.3","Mud Creek","angel rd crossing - access on opposite side of ponded area - if accessabile","43.19415835",-73.82877371,TRUE,"43.19415835",-73.82877371,"TS",TRUE
+"14",1120092.267,1120092.267,"167102233",1,"11-NORH-4.5","north creek","back to sodom rd crossing","43.641998",-73.988144,TRUE,"43.641998",-73.988144,"TS",TRUE
+"15",1120092.267,1120092.267,"53518041",1,"12-LKIL_T12-1.7","unnamed tributary to Lansing Kill","possible access at sudal hill rad","43.400816",-75.321609,TRUE,"43.400816",-75.321609,"TS",TRUE
+"16",1120092.267,1120092.267,"53524283",1,"12-MURB-1.8","murphy brook","jerseyfield rd crossing","",NA,TRUE,"43.18937411",-74.81252989,"TS",TRUE
+"17",1120092.267,1120092.267,"37084955",1,"13-JBSI-0.4","james baird state park ponds inlet","baird park, clubhouse rd crossing","",NA,TRUE,"41.69326803",-73.79343274,"TS",TRUE
+"18",1120092.267,1120092.267,"55491289",1,"13-OSLI-0.9","Oseola Lake inlet","at 6N crossing","41.34423942",-73.7858908,TRUE,"41.34423942",-73.7858908,"TS",TRUE
+"19",1120092.267,1120092.267,"37084235",1,"13-TWAC_T01-2.2","unnamed tributary to twaalfskill creek","crossing at S. chodikee Lake rd","",NA,TRUE,"41.74269414",-73.9759436,"TS",TRUE
+"20",1120092.267,1120092.267,"60461695",1,"15-MARB_T01-0.1","unnamed tributary to mahwah river branch","next to Carroll drive","41.146658",-74.097262,TRUE,"41.146658",-74.097262,"TS",TRUE
+"21",1120092.267,1120092.267,"133269712",1,"17-CSHA-1.9","Unnamed Tributary to Cold Spring Harbor","stillwell ln crossing - alternate crossing on trail 1.2 mile hike in , so 3+ total from preserve parking -40.83166714649847, -73.47741161324315","",NA,FALSE,"40.84137896",-73.45559172,"TS",TRUE
+"22",1095545.839,1095545.839,"108913655",2,"01-BSIS_S-2.7","south branch big sister creek","ellis road crossing","42.600126",-79.002322,TRUE,"42.600126",-79.002322,"TS",TRUE
+"23",1095545.839,1095545.839,"118006973",2,"01-BULL_T03-0.3","unnamed tributary to bull creek","mapleton rd crossing","43.123375",-78.787802,TRUE,"43.123375",-78.787802,"TS",TRUE
+"24",1095545.839,1095545.839,"87210456",2,"01-CATT_S_T04-1.5","unnamed tributary to South Branch Cattaraugus Creek","353 crossing","42.303477",-78.859412,TRUE,"42.303477",-78.859412,"TS",TRUE
+"25",1095545.839,1095545.839,"123925825",2,"01-FREC-1.8","freelings creek","johnson estate winery (might be able to get permission - +17163262191)","",NA,TRUE,"42.2978731",-79.59902874,"TS",TRUE
+"26",1095545.839,1095545.839,"112370451",2,"02-HARE-12.8","hare creek","stateline road crossing","",NA,FALSE,"41.99946725",-79.67496988,"TS",TRUE
+"27",1095545.839,1095545.839,"129634649",2,"03-LONT_T67-3.5","Unnamed tributary to lake ontario","woolson rd crossing","43.48920201",-76.3589118,TRUE,"43.48920201",-76.3589118,"TS",TRUE
+"28",1095545.839,1095545.839,"124594147",2,"03-SMIC-0.1","smith creek","flynn road crossing, bike trail bridge","",NA,TRUE,"43.25632196",-77.71057774,"TS",TRUE
+"29",1095545.839,1095545.839,"42139467",2,"04-HONY_T02-0.8","unnamed tributay to honeoye creek","lyons road crossing","",NA,TRUE,"43.00372917",-77.62073403,"TS",TRUE
+"30",1095545.839,1095545.839,"48522524",2,"05-CHEM_T-2.0","unnamed tributary to chemung river","next to roberts hollow road","42.05036502",-76.68420056,TRUE,"42.05036502",-76.68420056,"TS",TRUE
+"31",1095545.839,1095545.839,"43469703",2,"06-DILA_T25-2.2","unnamed tributary to unadilla river","davis rd crossing","",NA,TRUE,"42.85148831",-75.27966665,"TS",TRUE
+"32",1095545.839,1095545.839,"46458675",2,"06-DOOT_T05-0.1","unnamed tributary to doolittle creek","fairfield rd crossing","",NA,TRUE,"42.24498534",-76.2925405,"TS",TRUE
+"33",1095545.839,1095545.839,"43485813",2,"06-OCCA-4.1","Occanum Creek","at fox farm road crossing","42.08703431",-75.70163376,TRUE,"42.08703431",-75.70163376,"TS",TRUE
+"34",1095545.839,1095545.839,"62618034",2,"06-SANR_T13-1.3","unnamed tributary to sangerfield river","chappel road crossing","",NA,TRUE,"42.81256206",-75.49386906,"TS",TRUE
+"35",1095545.839,1095545.839,"43476821",2,"06-SPRB_T01-0.1","Unnamed Tributary to Spring Brook","coutny highway 44 crossing","",NA,TRUE,"42.54140066",-74.98028174,"TS",TRUE
+"36",1095545.839,1095545.839,"87947552",2,"07-CAYT_T48-1.3","unnamed tributary to Cayuga lake","lake rd crossing","",NA,TRUE,"42.65140396",-76.63202627,"TS",TRUE
+"37",1095545.839,1095545.839,"124494970",2,"07-NEGB-0.1","negro brook","marsh mills rd crossing","",NA,TRUE,"43.13280247",-75.92028643,"TS",TRUE
+"38",1095545.839,1095545.839,"{97A596EB-3C8E-4B39-919E-EF5DD9EA25F0}",2,"07-SXML_T07-0.6","unnamed tributary to six mile creek","midline road crossing, alternate crossing at hurd road","42.42474267",-76.33984039,TRUE,"42.42474267",-76.33984039,"TS",TRUE
+"39",1095545.839,1095545.839,"131799111",2,"08-MOOS_T13-0.8","unnamed tributary to moose river","hike in at woodhull mountain trail 43.612632182805825, -75.09018741165853, both center and right trails will take you to the stream crossing","",NA,TRUE,"43.61032815",-75.07565426,"TS",TRUE
+"40",1095545.839,1095545.839,"132871833",2,"09-ALDB_T05-0.6","unnamed tributary to alder brook","county rt 33 crossing","44.880079",-74.113909,TRUE,"44.880079",-74.113909,"TS",TRUE
+"41",1095545.839,1095545.839,"133093116",2,"09-BENB-1.4","Bennett Brook","thomlinson rd crossing","",NA,TRUE,"44.25252429",-75.31433744,"TS",TRUE
+"42",1095545.839,1095545.839,"132872055",2,"09-FIPO-0.9","fishpole outlet","frenette rd crossing","",NA,TRUE,"44.75130379",-74.19755324,"TS",TRUE
+"43",1095545.839,1095545.839,"133091861",2,"09-GTCH_T05-1.2","unnamed tributary to the Oswegatchie River","rt 812 crossing","44.670975",-75.471799,TRUE,"44.670975",-75.471799,"TS",TRUE
+"44",1095545.839,1095545.839,"167302905",2,"09-INDN_T04-0.4","unnamed tributary to indian creek","nauvoo school rd crossing","44.12693058",-75.58654596,TRUE,"44.12693058",-75.58654596,"TS",TRUE
+"45",1095545.839,1095545.839,"135265643",2,"09-REGI_T82-0.1","unnamed tributary to the st regis river","keeses mill rd crossing","44.43327842",-74.34329406,TRUE,"44.43327842",-74.34329406,"TS",TRUE
+"46",1095545.839,1095545.839,"92059041",2,"10-BULB_T04-1.5","unnamed tributary to bullis brook","gonyea rd crossing","44.905462",-73.597833,TRUE,"44.905462",-73.597833,"TS",TRUE
+"47",1095545.839,1095545.839,"115349711",2,"10-MILP-0.2","unnamed tributary to military pond inlet","access at military pond trail - 44.546949, -73.719704; according to NHD map it will intersect","44.546628",-73.715227,TRUE,"44.546628",-73.715227,"TS",TRUE
+"48",1095545.839,1095545.839,"47703111",2,"11-JOLO-1.7","jockeybush outlet","possible parking at jockeybush lake trailhead, but pull off near rt 10 crossing if possible","43.29814619",-74.55899545,TRUE,"43.29814619",-74.55899545,"TS",TRUE
+"49",1095545.839,1095545.839,"167101286",2,"11-SPRB-0.1","Sprague Brook","adirondack park preserve rd","43.78643689",-74.38448035,TRUE,"43.78643689",-74.38448035,"TS",TRUE
+"50",1095545.839,1095545.839,"53518413",2,"12-CANW_S_T08-0.9","unnamed tributary ","french road crossing","43.387377",-74.719227,TRUE,"43.387377",-74.719227,"TS",TRUE
+"51",1095545.839,1095545.839,"33525603",2,"12-COLB-0.7","Cole Brook","cole hollow road crossing","42.5013776",-74.43126175,TRUE,"42.5013776",-74.43126175,"TS",TRUE
+"52",1095545.839,1095545.839,"53530369",2,"12-CRUM-4.0","crum creek","108 crossing","",NA,TRUE,"43.03795819",-74.71924085,"TS",TRUE
+"53",1095545.839,1095545.839,"33527537",2,"12-EAST_T23-0.4","unnamed tributary to east kill creek","juniper hill road crossing","42.241624",-74.150973,TRUE,"42.241624",-74.150973,"TS",TRUE
+"54",1095545.839,1095545.839,"53528557",2,"12-NRCR_T07-0.7","unnamed tributary to north creek","stahl road crossing","43.080307",-74.878256,TRUE,"43.080307",-74.878256,"TS",TRUE
+"55",1095545.839,1095545.839,"53527631",2,"12-ORSK_T03-1.3","unnamed tributary to Oriskany Creek","bell road crossing","43.106199",-75.363575,TRUE,"43.106199",-75.363575,"TS",TRUE
+"56",1095545.839,1095545.839,"61783697",2,"13-WALK_T35-1.3","unnamed tributary to the wallkill river","NY-300 crossing","",NA,TRUE,"41.60384697",-74.16376838,"TS",TRUE
+"57",1095545.839,1095545.839,"149700684",2,"13-WEBC_T03-0.6","unnamed tributary to webatuck creek","boston corners rd crossing","",NA,TRUE,"42.01989607",-73.5169662,"TS",TRUE
+"58",1095545.839,1095545.839,"25528598",2,"14-LIDB-0.1","liddle brook","rt 28 crossing","",NA,TRUE,"42.19095255",-74.78704643,"TS",TRUE
+"59",1095545.839,1095545.839,"122972942",2,"16-WEBC_T24-0.9","unnamed tributary to webatuck creek","north pond road crossing","41.996409973133254, ",-73.49631189,TRUE,"41.996409973133254, ",-73.49631189,"TS",TRUE
+"60",953434.9398,953434.9398,"112360627",3,"02-BHUT-0.2","beehunter creek","beehunter cabin access; allegany state park","42.096737",-78.74026,FALSE,"42.096737",-78.74026,"TS",TRUE
+"61",953434.9398,953434.9398,"124590232",3,"03-JOHN_T05-0.3","unnamed tributary to Johnson Creek","alps road crossing","43.33327529",-78.35456041,TRUE,"43.33327529",-78.35456041,"TS",TRUE
+"62",953434.9398,953434.9398,"113127587",3,"03-NIMI-5.8","ninemile creek","parsons rd crossing","",NA,TRUE,"43.36060294",-76.59966166,"TS",TRUE
+"63",953434.9398,953434.9398,"124613835",3,"03-NRPC-9.3","northrup creek","highway 31 crossing","43.18135935",-77.79346837,TRUE,"43.18135935",-77.79346837,"TS",TRUE
+"64",953434.9398,953434.9398,"113129799",3,"03-STRL-16.0","sterling creek","thompson school rd crossing","43.222203",-76.642711,TRUE,"43.222203",-76.642711,"TS",TRUE
+"65",953434.9398,953434.9398,"42144057",3,"04-BERD-5.6","Beards creek","peoria rd crossing","",NA,FALSE,"42.7984603",-77.88932336,"TS",TRUE
+"66",953434.9398,953434.9398,"42137683",3,"04-BLAK-28.9","black creek","cole road crossing","43.092204",-78.055773,TRUE,"43.092204",-78.055773,"TS",TRUE
+"67",953434.9398,953434.9398,"42146813",3,"04-HONI-3.4","Honeoye lake inlet","access through honeoye lake wildlife management area, 6853 County Road 36, Honeoye, NY 14471","",NA,TRUE,"42.68387172",-77.49522717,"TS",TRUE
+"68",953434.9398,953434.9398,"48519856",3,"05-STOK-2.3","Stocking Creek","access through jellystone park of the fingerlakes (campground) (+16077767185)","",NA,TRUE,"42.28696348",-77.28991293,"TS",TRUE
+"69",953434.9398,953434.9398,"87944578",3,"07-GROU-0.1","Grout Brook","glen haven rd crossing","42.76013",-76.270145,TRUE,"42.76013",-76.270145,"TS",TRUE
+"70",953434.9398,953434.9398,"87944000",3,"07-MUDG-24.7","Mud Creek","crossing at mountain side drive","",NA,TRUE,"42.73943441",-77.39929983,"TS",TRUE
+"71",953434.9398,953434.9398,"131797469",3,"08-BLCK_T73-0.3","unnamed tributary to Black river ","kelpytown road crossing","43.605414",-75.357192,TRUE,"43.605414",-75.357192,"TS",TRUE
+"72",953434.9398,953434.9398,"115351929",3,"10-GILB-1.7","Gill Brook","trail head @ 44.130903	-73.806964point is down trail- Dix Mountain Wilderness Gill brook trail, crosses path","",NA,TRUE,"44.12295366",-73.81037254,"TS",TRUE
+"73",953434.9398,953434.9398,"92062417",3,"10-GRAV-11.1","graves brook","smith road crossing","44.832199",-73.820825,TRUE,"44.832199",-73.820825,"TS",TRUE
+"74",953434.9398,953434.9398,"92074691",3,"10-TROK-2.9","Trout brook","ticonderoga golf course, might be able to get to it from 9N","",NA,TRUE,"43.83569004",-73.4673078,"TS",TRUE
+"75",953434.9398,953434.9398,"50516695",3,"11-BRWB-4.1","Browns brook","breese hollow rd crossing, alternate road crossing at cutoff road 42.873141031106826, -73.28032505553541, large segment to choose one","",NA,TRUE,"42.87862303",-73.28778821,"TS",TRUE
+"76",953434.9398,953434.9398,"47677904",3,"11-KUNJ-10.1","0","1.2 mile hike on cisco brook trail - access on the side of the trail, 	Trail From Cisco Brook Trailhead To Long Pond, bear right when trail forks","",NA,TRUE,"43.61493598",-74.29760544,"TS",TRUE
+"77",953434.9398,953434.9398,"47688027",3,"11-MILS-0.1","mill stream","piseco lake inn - could hike farther in with permission, old piseco rd crossing","43.447974",-74.525063,TRUE,"43.447974",-74.525063,"TS",TRUE
+"78",953434.9398,953434.9398,"89359369",3,"11-PATB-0.1","Patterson Brook","dippikill rd","43.534474",-73.855798,TRUE,"43.534474",-73.855798,"TS",TRUE
+"79",953434.9398,953434.9398,"89347533",3,"11-SANB-0.4","sand pond brook","hike - access at 43.95437, -73.836915, branch road and hoffman notch trailhead","43.955225",-73.865582,TRUE,"43.955225",-73.865582,"TS",TRUE
+"80",953434.9398,953434.9398,"33524153",3,"12-BRAH-1.8","Bradt Hollow Creek","next to Bradt Hollow rd","",NA,TRUE,"42.60278618",-74.19122037,"TS",TRUE
+"81",953434.9398,953434.9398,"53530903",3,"12-CHUC-9.3","North Chuctanunda Creek","crooked street crossing","",NA,TRUE,"43.02418755",-74.09377055,"TS",TRUE
+"82",953434.9398,953434.9398,"52829833",3,"13-SHIN-2.3","Shingle Kill","access at 907 Greene County Office Building, Co Rd 80, Cairo, NY 12413","",NA,TRUE,"42.29095225",-74.00188113,"TS",TRUE
+"83",953434.9398,953434.9398,"43478763",3,"14-CNTB_T11-0.1","unnamed tributary to center brook","acces on cole harper drive (possible through the cemetary?)","",NA,TRUE,"42.43711109",-74.6941568,"TS",TRUE
+"84",953434.9398,953434.9398,"25536332",3,"14-RSLL-2.6","russel brook","russel brook rd crossing","41.980059",-74.956239,TRUE,"41.980059",-74.956239,"TS",TRUE
+"85",374010.0475,374010.0475,"118015637",4,"01-LTON-13.0","little tonowanda creek","thomson road crossing","42.833946",-78.174222,TRUE,"42.833946",-78.174222,"TS",TRUE
+"86",374010.0475,374010.0475,"166906854",4,"03-BIGB-1.6","Big brook","rt 95 crossing","",NA,TRUE,"43.72802422",-75.87771353,"TS",TRUE
+"87",374010.0475,374010.0475,"124591641",4,"03-TELV-5.8","twelvemile creek","fitch road crossing","",NA,TRUE,"43.29420528",-78.86449632,"TS",TRUE
+"88",374010.0475,374010.0475,"84189793",4,"04-RAGA-31.9","Canaseraga Creek","friener rd crossing","42.45538566",-77.78836222,TRUE,"42.45538566",-77.78836222,"TS",TRUE
+"89",374010.0475,374010.0475,"43482295",4,"06-HAND-0.7","Handsome Brook","rt 357 crossing","",NA,FALSE,"42.32203109",-75.18484984,"TS",TRUE
+"90",374010.0475,374010.0475,"46459861",4,"06-LCHO-5.3","little choconut creek","middle stella ireland rd crossing","42.154844",-75.940702,TRUE,"42.154844",-75.940702,"TS",TRUE
+"91",374010.0475,374010.0475,"43468861",4,"06-SHAD-4.4","shadow brook","possible access through shadow brook campground","",NA,TRUE,"42.82183284",-74.8243963,"TS",TRUE
+"92",374010.0475,374010.0475,"87955632",4,"07-SXML-3.8","sixmile creek","Giles St. Turn left into the trailhead parking area marked Mulholland Wildflower Preserve, just before the bridge - parking @ 42.43272243602777, -76.48417847568479; hike in ","",NA,TRUE,"42.41805667",-76.46077623,"TS",TRUE
+"93",374010.0475,374010.0475,"132856985",4,"09-GRAS_N-20.6","North Branch Grass River","gleeson rd crossing","44.45661694",-74.95241002,FALSE,"44.45661694",-74.95241002,"TS",TRUE
+"94",374010.0475,374010.0475,"131099996",4,"09-LSCK-5.2","little sucker brook","country route 31A crossing","44.79752",-75.23006,TRUE,"44.79752",-75.23006,"TS",TRUE
+"95",374010.0475,374010.0475,"135267427",4,"09-REGI-58.7","Saint Regis River","adk park rd crossing - but see if you can get to the original point on the side of the road","44.586235",-74.45171,TRUE,"44.586235",-74.45171,"TS",TRUE
+"96",374010.0475,374010.0475,"92070767",4,"10-SPRU-8.4","spruce mill brook","public fishing access for parking -44.280073620109036, -73.53730605181859","",NA,TRUE,"44.27570242",-73.5432512,"TS",TRUE
+"97",374010.0475,374010.0475,"89351537",4,"11-BORE-1.8","boreas river","northwoods club road crossing","",NA,FALSE,"43.81397372",-74.05960771,"TS",TRUE
+"98",374010.0475,374010.0475,"52816211",4,"13-BOZN-3.5","Bozen Kill","westfall rd crossing","42.713946",-74.046188,FALSE,"42.713946",-74.046188,"TS",TRUE
+"99",374010.0475,374010.0475,"61762097",4,"13-LONG-3.0","long house creek","cascade road, trail parking","",NA,TRUE,"41.24420354",-74.31216276,"TS",TRUE
+"100",374010.0475,374010.0475,"61769973",4,"13-MONH-4.9","monhagen brook","genung st crossing","41.438138",-74.418579,FALSE,"41.438138",-74.418579,"TS",TRUE

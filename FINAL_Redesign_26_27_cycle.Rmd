@@ -412,25 +412,35 @@ DT::datatable(
 #save the .csv
 write.csv(prob_no_strata_combo,here::here("outputs/prob_draw_26_27_final_no_strata_KAR.csv"))
 
+plan<-read.csv("C:/Users/kareynol/OneDrive - New York State Office of Information Technology Services/MAS - Probability Surveys/2026-2027/final_list.csv")
+
+#add the notations to the file above for any that were dry or inaccessible, then re-run the chunk below to reweigh the final.
 
 ```
  
 After going thorugh the season(s) you will have to create a data file that has the notations of what actually happened in teh field - I used a combo of the SE survey and event tables
 
+```{r}
+plan<-plan |> 
+  mutate(EvalStatus = "TS")  #adjust it here for those that were dry "DS", or another barrier (like owner access) "PB"
+```
 
- Reweight the design
+
+
+ Reweigh the design
  
 ```{r}
 
 #create a use vector for if it was used or not
 used_site<-function(df){   
   df<-df %>% 
+    filter(!EvalStatus %in% "NN") |> 
     mutate(use=case_when(EvalStatus %in% c("TS") ~TRUE, #this is a notation for "target sample"
                          TRUE~FALSE))
 } #if it was dry note that and do not use the TS - ONLY use TS if we sampled it
 
 #create the true/false column needed to adjust the weights
-prob_1<-used_site(df) #this will be the dataframe from above with the EvalStatus notes - 
+prob_1<-used_site(plan) #this will be the dataframe from above with the EvalStatus notes - 
 
 #create function to adjust the weights
 adjust_weight<-function(df,caty_number){
@@ -465,12 +475,14 @@ adjust_weight<-function(df,caty_number){
     x<-spsurvey::adjwgt(wgt,wgtcat,framesize,sites) 
     
     df_adj<-cbind(df2,x) 
-    df_adj<-df_adj |> select(wgt, final_weight = x, PERM_ID,caty,caty,everything())
+    df_adj<-df_adj |> select(wgt, final_weight = x, final_PERMID,caty,caty,everything())
     datalist[[i]] <- df_adj # add it to your list
   }
   
   big_data = do.call(rbind, datalist)
 }
+
+
 prob_1_adjusted<-adjust_weight(prob_1,4) #for 26-27
 
 
@@ -479,7 +491,8 @@ final_site_list<-prob_1_adjusted |>
   distinct()
 
 
-write.csv(final_site_list,"outputs/c26_27_sites_weights.csv")
+write.csv(final_site_list,"outputs/c26_27_sites_weights_before_sampling.csv")
+#use this for the re-weights - do not include the overdraw sites in this - it will inflate the weights
 
 ```
  
