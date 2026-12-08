@@ -385,55 +385,135 @@ prob_1<-prob_1 |>
 prob_1<-prob_1 |> 
   filter(!EVENT_ID %in% c("07-MEAB-0.5_20250731T1230","11-BIRB-0.1_20240821T1059"))
 
-#create function to adjust the weights
-adjust_weight<-function(df,stratum_number){
-  n = stratum_number #this is to make the list for each stratum - can be changed if you dont like using lists
-  datalist = list()
-  # or pre-allocate for slightly more efficiency
-  datalist = vector("list", length = n) #for the next time it will be n of the categories
-  
-  framesize_x<-df %>% 
-    group_by(stratum) %>% #for the next cycle - we'll summarize just by category - this was a change to the 2026-2027 pull.
-    dplyr::summarise(n=sum(wgt)) #this should be the sum of each category - this is a sum to teh statewide frame - not by strata
-  #need to filter by stratum and then adjust by stratum
-  for (i in framesize_x$stratum) {
-    print(i)
-    df2<-df |> 
-      filter(stratum %in% i)
-    
-    wgt<-df2$wgt
-    wgtcat<-df2$caty
+# #create function to adjust the weights
+# adjust_weight<-function(df,stratum_number){
+#   n = stratum_number #this is to make the list for each stratum - can be changed if you dont like using lists
+#   datalist = list()
+#   # or pre-allocate for slightly more efficiency
+#   datalist = vector("list", length = n) #for the next time it will be n of the categories
+#   
+#   framesize_x<-df %>% 
+#     group_by(stratum) %>% #for the next cycle - we'll summarize just by category - this was a change to the 2026-2027 pull.
+#     dplyr::summarise(n=sum(wgt)) #this should be the sum of each category - this is a sum to teh statewide frame - not by strata
+#   #need to filter by stratum and then adjust by stratum
+#   for (i in framesize_x$stratum) {
+#     print(i)
+#     df2<-df |> 
+#       filter(stratum %in% i)
+#     
+#     wgt<-df2$wgt
+#     wgtcat<-df2$caty
+# 
+#     sites<-df2$use
+#   
+#     framesize_y<-framesize_x |> 
+#       filter(stratum %in% i) #change this for the next cycle - if you're stratified use that, if not use the caty #
+#     
+#     x1<-framesize_y$stratum #we'll change this to caty for 26-27
+#     x2<-framesize_y$n
+#     framesize<-setNames(x2,x1)
+#     
+#     x<-spsurvey::adjwgt(wgt,wgtcat = NULL,framesize,sites) #wgtcat = NULL for this one since we didnt do categories but we DID do stratum
+# 
+#     df_adj<-cbind(df2,x) 
+#     df_adj<-df_adj |> select(wgt, final_weight = x, PERM_ID,caty,stratum,everything())
+#     datalist[[i]] <- df_adj # add it to your list
+#   }
+#   
+#   big_data = do.call(rbind, datalist)
+# }
+# 
+# prob_1_adjusted<-adjust_weight(prob_1,4) #this is the adjusted weights based on if the site was used - this does not look at parameter by parameter
+# 
+# 
+# final_site_list<-prob_1_adjusted |> 
+#   filter(EvalStatus %in% "TS") |> 
+#   distinct()
 
-    sites<-df2$use
-  
-    framesize_y<-framesize_x |> 
-      filter(stratum %in% i) #change this for the next cycle - if you're stratified use that, if not use the caty #
-    
-    x1<-framesize_y$stratum #we'll change this to caty for 26-27
-    x2<-framesize_y$n
-    framesize<-setNames(x2,x1)
-    
-    x<-spsurvey::adjwgt(wgt,wgtcat = NULL,framesize,sites) #wgtcat = NULL for this one since we didnt do categories but we DID do stratum
 
-    df_adj<-cbind(df2,x) 
-    df_adj<-df_adj |> select(wgt, final_weight = x, PERM_ID,caty,stratum,everything())
-    datalist[[i]] <- df_adj # add it to your list
-  }
-  
-  big_data = do.call(rbind, datalist)
-}
+#alternate much shorter code - the initial re-weights of everyone
+prob_1_adjusted<-prob_1 |> 
+  mutate(adj_wgt = adjwgt(
+  wgt = wgt,
+  wgtcat = stratum,
+  framesize = c("1" = 23521938, "2" = 41630742, "3" = 23835873, "4" = 5984161) #this is using the nhd_sf design frame - NOT the draw weights (fixed 12/8/26)
+)
+)
 
-prob_1_adjusted<-adjust_weight(prob_1,4) #this is the adjusted weights based on if the site was used - this does not look at parameter by parameter
+tapply(
+  X = prob_1_adjusted$adj_wgt,
+  INDEX = prob_1_adjusted$stratum,
+  FUN = sum
+)
 
-
-final_site_list<-prob_1_adjusted |> 
-  filter(EvalStatus %in% "TS") |> 
-  distinct()
-
-
-write.csv(final_site_list,"outputs/c24_25_sites_weights.csv")
+#write.csv(final_site_list,"outputs/c24_25_sites_weights.csv")
 
 ```
+## re-weighing using the NR (non-response)
+
+ #re-weigh once you're done - include notations about if they were dry or not
+ To be able to run this - you have to include notations about if they were Target and not sampled, sampled, or non-target
+ 
+ Up in the air right now (12/8/26) is how we're going to treat the dry sites - are they target or are they not?
+ 
+ Please fill out a column that has these available domains:
+ 
+ "Not_Target", "Target_Sampled", "Target_Not_Sampled"
+ 
+ In the example below, I manually filled out an example column of field notes and then the two possible scenarios for Target or nontarget
+ 
+ 
+
+```{r}
+#first we'll adjust for the dry sites
+prob_1_adjusted_2<-prob_1_adjusted |> 
+  mutate(Eval_Status_final = case_when(
+    EvalStatus %in% c("TS") ~ "Target_Sampled", #these are the ones actually sampled
+    EvalStatus %in% c("DS","NT")~"Not_Target", #these are the ones that were dry or other non-target 
+    EvalStatus %in% c("PB","TF")~"Target_Not_Sampled", #these are the ones that either had a physical barrier (PB) or were too far to go ("TF")
+    TRUE ~ "error"
+  ))
+
+
+#this if for dry = non-target, so here the final weights would be different bcause we're effectively telling the code that we had some that shouldnt have counted?
+prob_1_adjusted_3<-prob_1_adjusted_2 |> 
+  mutate(adjwgt_nr = adjwgtNR(
+  wgt = adj_wgt,
+  MARClass = stratum,
+  EvalStatus = Eval_Status_final, #use the vector from above
+TNRClass <- "Target_Not_Sampled",
+TRClass <- "Target_Sampled"
+))
+
+#check for this
+tapply(
+  X = prob_1_adjusted_3$adjwgt_nr,
+  INDEX = prob_1_adjusted_3$stratum,
+  FUN = sum
+)
+#these are different now because of the dry sites - which we essentially are removing from our analysis
+
+# Verify that the sum of ALL sites (Target + Non-Target) equals the original frame size 
+prob_1_adjusted_3_check<-prob_1_adjusted_3 |> 
+  group_by(stratum) |> 
+  summarise(
+    Target_Wet_Sum = sum(adjwgt_nr[EvalStatus == "TS"], na.rm = TRUE),
+    NonTarget_Dry_Sum = sum(adj_wgt[EvalStatus %in% c("NT", "DS")], na.rm = TRUE),
+    Grand_total = sum(Target_Wet_Sum,NonTarget_Dry_Sum,na.rm = TRUE)
+  )
+
+#verify
+framesize = c("1" = 23521938, "2" = 41630742, "3" = 23835873, "4" = 5984161) #this is using the nhd_sf design frame - NOT the draw weights (fixed 12/8/26)
+
+
+#save to the final 
+
+write.csv(prob_1_adjusted_3,"outputs/c24_25_sites_weights.csv")
+
+
+```
+
+
 ## Re-weighting by parameter
 
 ```{r}
