@@ -431,9 +431,10 @@ prob_1<-prob_1 |>
 #   distinct()
 
 
-#alternate much shorter code - the initial re-weights of everyone
-prob_1_adjusted<-prob_1 |> 
-  mutate(adj_wgt = adjwgt(
+#alternate much shorter code - the initial re-weights of everyone - this one is not removing those that are field dry- just the not needed
+prob_1_adjusted<-prob_1 |>
+  filter(EvalStatus %in% c("TS","DS", "PB","TF")) |> #the physical barrier and too far away ones could be considered target too, so i left these in and just removed the "non-target
+  mutate(adj_wgt_initial = adjwgt(
   wgt = wgt,
   wgtcat = stratum,
   framesize = c("1" = 23521938, "2" = 41630742, "3" = 23835873, "4" = 5984161) #this is using the nhd_sf design frame - NOT the draw weights (fixed 12/8/26)
@@ -441,7 +442,7 @@ prob_1_adjusted<-prob_1 |>
 )
 
 tapply(
-  X = prob_1_adjusted$adj_wgt,
+  X = prob_1_adjusted$adj_wgt_initial,
   INDEX = prob_1_adjusted$stratum,
   FUN = sum
 )
@@ -465,7 +466,7 @@ tapply(
  
 
 ```{r}
-#first we'll adjust for the dry sites
+#first we'll adjust for the dry sites - considering the drys as Non-target
 prob_1_adjusted_2<-prob_1_adjusted |> 
   mutate(Eval_Status_final = case_when(
     EvalStatus %in% c("TS") ~ "Target_Sampled", #these are the ones actually sampled
@@ -478,29 +479,48 @@ prob_1_adjusted_2<-prob_1_adjusted |>
 #this if for dry = non-target, so here the final weights would be different bcause we're effectively telling the code that we had some that shouldnt have counted?
 prob_1_adjusted_3<-prob_1_adjusted_2 |> 
   mutate(adjwgt_nr = adjwgtNR(
-  wgt = adj_wgt,
+  wgt = adj_wgt_initial,
   MARClass = stratum,
   EvalStatus = Eval_Status_final, #use the vector from above
 TNRClass <- "Target_Not_Sampled",
 TRClass <- "Target_Sampled"
 ))
 
-#check for this
-tapply(
-  X = prob_1_adjusted_3$adjwgt_nr,
-  INDEX = prob_1_adjusted_3$stratum,
-  FUN = sum
-)
-#these are different now because of the dry sites - which we essentially are removing from our analysis
+#this if for dry = target, but not sampled, so here the final weights would be different bcause we're effectively telling the code that we had some that shouldnt have counted?
+prob_1_adjusted_4<-prob_1_adjusted_3 |> 
+    mutate(Eval_Status_final_target_dry = case_when(
+    EvalStatus %in% c("TS") ~ "Target_Sampled", #these are the ones actually sampled
+    EvalStatus %in% c("NT")~"Not_Target", #these are the ones that are other non-target 
+    EvalStatus %in% c("PB","TF","DS")~"Target_Not_Sampled", #these are the ones that either had a physical barrier (PB) or were too far to go ("TF")
+    TRUE ~ "error"
+  )) |> 
+  mutate(adjwgt_nr_dry_target = adjwgtNR(
+  wgt = adj_wgt_initial,
+  MARClass = stratum,
+  EvalStatus = Eval_Status_final_target_dry, #use the vector from above
+TNRClass <- "Target_Not_Sampled",
+TRClass <- "Target_Sampled"
+))
+
+#the frame sizes are different now because of the dry sites - which we essentially are removing from our analysis
 
 # Verify that the sum of ALL sites (Target + Non-Target) equals the original frame size 
-prob_1_adjusted_3_check<-prob_1_adjusted_3 |> 
+prob_1_adjusted_4_check<-prob_1_adjusted_4 |> 
   group_by(stratum) |> 
   summarise(
     Target_Wet_Sum = sum(adjwgt_nr[EvalStatus == "TS"], na.rm = TRUE),
-    NonTarget_Dry_Sum = sum(adj_wgt[EvalStatus %in% c("NT", "DS")], na.rm = TRUE),
-    Grand_total = sum(Target_Wet_Sum,NonTarget_Dry_Sum,na.rm = TRUE)
-  )
+    NonTarget_Dry_Sum = sum(adj_wgt_initial[EvalStatus %in% c("NT", "DS")], na.rm = TRUE),
+    Grand_total = sum(Target_Wet_Sum,NonTarget_Dry_Sum,na.rm = TRUE))
+
+#check on the method that has the dry sites as TARGET
+prob_1_adjusted_4_check2<-prob_1_adjusted_4 |> 
+  group_by(stratum) |> 
+  summarise(
+    Target_Wet_Sum = sum(adjwgt_nr[EvalStatus == "TS"], na.rm = TRUE),
+    Target_Dry_Sum = sum(adj_wgt_initial[EvalStatus %in% c("PB","DS","TF")], na.rm = TRUE),
+    Grand_total = sum(Target_Wet_Sum,Target_Dry_Sum,na.rm = TRUE))
+
+#both of these methods agree
 
 #verify
 framesize = c("1" = 23521938, "2" = 41630742, "3" = 23835873, "4" = 5984161) #this is using the nhd_sf design frame - NOT the draw weights (fixed 12/8/26)
@@ -508,9 +528,10 @@ framesize = c("1" = 23521938, "2" = 41630742, "3" = 23835873, "4" = 5984161) #th
 
 #save to the final 
 
-write.csv(prob_1_adjusted_3,"outputs/c24_25_sites_weights.csv")
+write.csv(prob_1_adjusted_4,"outputs/c24_25_sites_weights.csv")
 
-
+final_site_list <- prob_1_adjusted_4 |> 
+  filter(EvalStatus %in% "TS")
 ```
 
 
@@ -519,7 +540,7 @@ write.csv(prob_1_adjusted_3,"outputs/c24_25_sites_weights.csv")
 ```{r}
 
 #merge with existing site information
-prob_data <- open_dataset(obt_result_dir) |> 
+wqma_data <- open_dataset(obt_result_dir) |> 
     filter(SITE_CODE %in% final_site_list$SITE_CODE, # 2.1
          between(EVENT_DATETIME, # 2.2
                  left = lubridate::ymd("2024-01-01"),
@@ -536,42 +557,48 @@ prob_data <- open_dataset(obt_result_dir) |>
   distinct() |> 
   collect()
 
-range(prob_data$EVENT_DATETIME)
+range(wqma_data$EVENT_DATETIME)
 
 #create parameter_unit combo column
 
-prob_data<-prob_data |> 
+wqma_data2<-wqma_data |> 
   mutate(parameter_full = paste(PARAMETER_NAME,"_", UNIT,sep = "")) #consider maybe putting this into the function? 
 
 
-adjust_weight_by_parameter<-function(df, parameter,original_plan_df){
+#create EvalStatus column for the parameter
+parameter = "phosphorus_mg/L"
 
-  df<-df |> 
-    dplyr::filter(parameter_full %in% parameter) #this needs to be in the plan df 
-    #filter the dataframe with chemical data to the parameter of interest,
-  
-  #adjust the TS's for what we have based on the original design - so we're marking what was used/existing in the new dataframe filtered to parameter based on the original design weights (already adjusted for dry sites)
-  
-  df_sites<-df |> 
-    select(SITE_CODE) |> 
-    distinct() |> 
-    mutate(exist_for_parameter = TRUE)
-  
-  original_plan_df<-original_plan_df |> 
-    dplyr::rename(old_weights = final_weight) # change the existing weight to the "old" weights, so we can still see them
-  
-  difference <- left_join(original_plan_df,
-                          df_sites,
-                          by = "SITE_CODE")
-  
-  difference<-difference |> 
-    mutate(use = case_when(
-      is.na(exist_for_parameter) ~ FALSE,
-      TRUE~exist_for_parameter))
-  
-  final<-adjust_weight(difference,4)
+wqma_data2<-wqma_data2 |> 
+  filter(parameter_full %in% parameter)
 
-}
+
+#first merge in the weights, we'll do full join so we can re-adjsut those that are missing, we're going to go with the weights that were calcualted using the dry sites as "non-target"
+prob_wgts_all<-prob_1_adjusted_4 |> 
+  select(SITE_CODE,adjwgt_nr,Eval_Status_final,stratum) #adjust stratum for 26/27 to "caty" -- this will be category in 26/27
+
+
+wqma_prob_wgts_merge<-full_join(wqma_data2,prob_wgts_all)
+
+wqma_prob_wgts_merge2<-wqma_prob_wgts_merge |> 
+  mutate(Eval_Status_parameter = case_when(
+    is.na(parameter_full) & Eval_Status_final %in% "Target_Sampled" ~ "Target_Not_Sampled",
+    TRUE ~ Eval_Status_final
+  )) |> 
+  mutate(adjwgt_nr_parameter = adjwgtNR(
+  wgt = adjwgt_nr,
+  MARClass = stratum,
+  EvalStatus = Eval_Status_parameter, #use the vector from above
+TNRClass <- "Target_Not_Sampled",
+TRClass <- "Target_Sampled"
+))
+
+parameter_adj_check<-wqma_prob_wgts_merge2 |> 
+  group_by(stratum) |> #change to caty for 26/27
+  summarise(
+    Target_Wet_Sum = sum(adjwgt_nr_parameter[Eval_Status_parameter == "Target_Sampled"], na.rm = TRUE),
+    Target_no_sample_Sum = sum(adjwgt_nr[Eval_Status_parameter %in% "Not_Target"], na.rm = TRUE),
+    Grand_total = sum(Target_Wet_Sum,Target_no_sample_Sum,na.rm = TRUE))
+
 
 
 ```
