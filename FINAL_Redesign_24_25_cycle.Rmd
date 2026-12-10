@@ -486,7 +486,23 @@ TNRClass <- "Target_Not_Sampled",
 TRClass <- "Target_Sampled"
 ))
 
-#this if for dry = target, but not sampled, so here the final weights would be different bcause we're effectively telling the code that we had some that shouldnt have counted?
+#verify
+framesize = c("1" = 23521938, "2" = 41630742, "3" = 23835873, "4" = 5984161) #this is using the nhd_sf design frame - NOT the draw weights (fixed 12/8/26)
+
+
+tapply(prob_1_adjusted_3$adjwgt_nr, prob_1_adjusted_3$stratum, sum) #for this one- the dry = non target has different final framesize
+#but if we look at the non-target weights, they should add up to the original frame size
+
+check<-prob_1_adjusted_3 |> 
+  group_by(stratum) |> 
+  summarize(initial_wgts = sum(adj_wgt_initial),
+    dry_non_target_wgts = sum(adj_wgt_initial[EvalStatus == 'DS']),
+    target_wet_wgts = sum(adjwgt_nr),
+    target_plus_non_targets = sum(dry_non_target_wgts+target_wet_wgts)
+    )
+
+
+#this if for dry = target, but not sampled
 prob_1_adjusted_4<-prob_1_adjusted_3 |> 
     mutate(Eval_Status_final_target_dry = case_when(
     EvalStatus %in% c("TS") ~ "Target_Sampled", #these are the ones actually sampled
@@ -502,28 +518,17 @@ TNRClass <- "Target_Not_Sampled",
 TRClass <- "Target_Sampled"
 ))
 
-#the frame sizes are different now because of the dry sites - which we essentially are removing from our analysis
+tapply(prob_1_adjusted_4$adjwgt_nr_dry_target, prob_1_adjusted_4$stratum, sum)
 
-# Verify that the sum of ALL sites (Target + Non-Target) equals the original frame size 
-prob_1_adjusted_4_check<-prob_1_adjusted_4 |> 
+check_dry_target<-prob_1_adjusted_4 |> 
   group_by(stratum) |> 
-  summarise(
-    Target_Wet_Sum = sum(adjwgt_nr[EvalStatus == "TS"], na.rm = TRUE),
-    NonTarget_Dry_Sum = sum(adj_wgt_initial[EvalStatus %in% c("NT", "DS")], na.rm = TRUE),
-    Grand_total = sum(Target_Wet_Sum,NonTarget_Dry_Sum,na.rm = TRUE))
+  summarize(initial_wgts = sum(adj_wgt_initial),
+    dry_non_target_wgts = sum(adj_wgt_initial[EvalStatus == 'NT']),
+    target_wet_wgts = sum(adjwgt_nr_dry_target),
+    target_plus_non_targets = sum(dry_non_target_wgts+target_wet_wgts)
+    )
 
-#check on the method that has the dry sites as TARGET
-prob_1_adjusted_4_check2<-prob_1_adjusted_4 |> 
-  group_by(stratum) |> 
-  summarise(
-    Target_Wet_Sum = sum(adjwgt_nr[EvalStatus == "TS"], na.rm = TRUE),
-    Target_Dry_Sum = sum(adj_wgt_initial[EvalStatus %in% c("PB","DS","TF")], na.rm = TRUE),
-    Grand_total = sum(Target_Wet_Sum,Target_Dry_Sum,na.rm = TRUE))
-
-#both of these methods agree
-
-#verify
-framesize = c("1" = 23521938, "2" = 41630742, "3" = 23835873, "4" = 5984161) #this is using the nhd_sf design frame - NOT the draw weights (fixed 12/8/26)
+# Verify that the sum of ALL sites (Target + Non-Target) equals the original frame size DRY SITES = NONTARGET
 
 
 #save to the final 
